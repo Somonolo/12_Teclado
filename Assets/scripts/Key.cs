@@ -4,7 +4,21 @@ using UnityEngine;
 
 public class Key : MonoBehaviour
 {
-   void onMouseDown(){
-    Debug.Log("Click en "+ gameObject.name);
-   }
+    bool pressed = false;
+    float pressedOffset = 1f;
+
+    void OnMouseDown(){
+        if(!pressed){
+            Debug.Log("Click en " + gameObject.name);
+            transform.Translate(0, -pressedOffset, 0);
+            pressed = true;
+        }
+    }
+
+    void OnMouseUp(){
+        if(pressed){
+            transform.Translate(0, pressedOffset, 0);
+            pressed = false;
+        }
+    }
 }
